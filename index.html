@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird: Сбор монет</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-coins"></i> Flappy Bird: Сбор монет</h1>
+            <p class="subtitle">Собери все монеты и стань чемпионом!</p>
+        </header>
+
+        <div class="game-container">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div class="controls">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">Счет:</span>
+                        <span id="score" class="score-value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Монеты:</span>
+                        <span id="coins" class="score-value coins-counter">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Рекорд:</span>
+                        <span id="highScore" class="score-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button id="startBtn" class="btn btn-start">
+                        <i class="fas fa-play"></i> Начать игру
+                    </button>
+                    <button id="restartBtn" class="btn btn-restart">
+                        <i class="fas fa-redo"></i> Заново
+                    </button>
+                    <button id="pauseBtn" class="btn btn-pause">
+                        <i class="fas fa-pause"></i> Пауза
+                    </button>
+                </div>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-gamepad"></i> Управление:</h3>
+                    <ul>
+                        <li><kbd>ПРОБЕЛ</kbd> или <kbd>ВВЕРХ</kbd> - прыжок</li>
+                        <li><kbd>ЩЕЛЧОК</kbd> мышкой - прыжок</li>
+                        <li><kbd>P</kbd> - пауза</li>
+                        <li><kbd>R</kbd> - перезапуск</li>
+                    </ul>
+                    <div class="tip">
+                        <i class="fas fa-star"></i> Собирайте золотые монеты!
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-state" id="gameState">
+            <div class="state-content">
+                <h2 id="stateTitle">Готовы к полету?</h2>
+                <p id="stateMessage">Собирайте монеты и избегайте труб!</p>
+                <button id="stateActionBtn" class="btn btn-start">
+                    <i class="fas fa-play"></i> Начать игру
+                </button>
+            </div>
+        </div>
+        
+        <div class="mobile-controls">
+            <button id="jumpBtn" class="btn btn-jump">
+                <i class="fas fa-arrow-up"></i> ПРЫЖОК
+            </button>
+        </div>
+        
+        <!-- Сообщение "Красава Вова!" - iOS стиль -->
+        <div id="congratMessage" class="ios-banner">
+            <div class="banner-content">
+                <div class="banner-icon">🎮</div>
+                <div class="banner-text">
+                    <div class="banner-title">Красава Вова!</div>
+                    <div class="banner-subtitle">+1 монета</div>
+                </div>
+                <div class="banner-close">🪙</div>
+            </div>
+            <div class="banner-progress"></div>
+        </div>
+        
+        <!-- Анимация танцующей девушки -->
+        <div id="animeGirlAnimation" class="anime-girl-container">
+            <div class="anime-content">
+                <div class="anime-title">
+                    <h2><i class="fas fa-trophy"></i> 5 МОНЕТ СОБРАНО!</h2>
+                    <p>Танцевальный перерыв! 🎉</p>
+                </div>
+                
+                <div class="anime-girl">
+                    <!-- Аниме девушка (спрайт анимация) -->
+                    <div class="girl-body">
+                        <div class="girl-head">
+                            <div class="girl-face">
+                                <div class="girl-eyes">
+                                    <div class="eye left-eye"></div>
+                                    <div class="eye right-eye"></div>
+                                </div>
+                                <div class="girl-mouth"></div>
+                            </div>
+                            <div class="girl-hair">
+                                <div class="hair-strand strand-1"></div>
+                                <div class="hair-strand strand-2"></div>
+                                <div class="hair-strand strand-3"></div>
+                            </div>
+                        </div>
+                        <div class="girl-torso">
+                            <div class="girl-top"></div>
+                        </div>
+                        <div class="girl-hips">
+                            <div class="girl-hip left-hip"></div>
+                            <div class="girl-hip right-hip"></div>
+                        </div>
+                        <div class="girl-legs">
+                            <div class="leg left-leg">
+                                <div class="thigh"></div>
+                                <div class="calf"></div>
+                            </div>
+                            <div class="leg right-leg">
+                                <div class="thigh"></div>
+                                <div class="calf"></div>
+                            </div>
+                        </div>
+                        <div class="girl-arms">
+                            <div class="arm left-arm">
+                                <div class="upper-arm"></div>
+                                <div class="forearm"></div>
+                            </div>
+                            <div class="arm right-arm">
+                                <div class="upper-arm"></div>
+                                <div class="forearm"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Эффекты вокруг -->
+                    <div class="dance-effects">
+                        <div class="effect music-note">♪</div>
+                        <div class="effect music-note">♫</div>
+                        <div class="effect sparkle">✨</div>
+                        <div class="effect sparkle">🌟</div>
+                        <div class="effect heart">❤️</div>
+                        <div class="effect heart">💖</div>
+                    </div>
+                </div>
+                
+                <div class="anime-timer">
+                    <div class="timer-bar">
+                        <div class="timer-progress"></div>
+                    </div>
+                    <div class="timer-text">Продолжение через: <span id="timerCount">5</span>с</div>
+                </div>
+                
+                <div class="anime-message">
+                    <p><i class="fas fa-fire"></i> Вова продолжает собирать монеты! <i class="fas fa-fire"></i></p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Сделано с <i class="fas fa-heart" style="color:#ff4757;"></i> | Собирай монеты и становись чемпионом!</p>
+            <div class="social">
+                <span class="coin-icon">🪙</span>
+                <span class="coin-icon">🪙</span>
+                <span class="coin-icon">🪙</span>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modals">
+        <div id="pauseModal" class="modal">
+            <div class="modal-content">
+                <h2><i class="fas fa-pause"></i> Игра на паузе</h2>
+                <p id="pauseStats">Собрано монет: 0 | Счет: 0</p>
+                <div class="modal-buttons">
+                    <button id="resumeBtn" class="btn btn-start">Продолжить</button>
+                    <button id="restartFromPauseBtn" class="btn btn-restart">Заново</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

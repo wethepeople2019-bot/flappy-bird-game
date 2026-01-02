@@ -1,0 +1,1061 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    position: relative;
+    border: 3px solid #ffd700;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(to right, #ffd700, #ff9500);
+    border-bottom: 3px solid #ff6b35;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #1a1a2e;
+}
+
+header h1 i {
+    color: #1a1a2e;
+    animation: float 3s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #1a1a2e;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+@keyframes coinSpin {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+@keyframes congratSlide {
+    0% { transform: translateY(100px) scale(0.5); opacity: 0; }
+    15% { transform: translateY(0) scale(1.1); opacity: 1; }
+    85% { transform: translateY(0) scale(1.1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+}
+
+.game-container {
+    display: flex;
+    padding: 25px;
+    gap: 25px;
+    background: rgba(26, 26, 46, 0.9);
+}
+
+canvas {
+    background: #0f3460;
+    border-radius: 10px;
+    border: 3px solid #ffd700;
+    box-shadow: inset 0 0 30px rgba(255, 215, 0, 0.3);
+    cursor: pointer;
+}
+
+.controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.score-board {
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.score-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.score-label {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #ffd700;
+}
+
+.score-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.coins-counter {
+    color: #ffd700 !important;
+    animation: sparkle 2s infinite;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    padding: 18px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-start {
+    background: linear-gradient(to right, #00b894, #55efc4);
+    color: #1a1a2e;
+}
+
+.btn-restart {
+    background: linear-gradient(to right, #e74c3c, #ff7675);
+    color: white;
+}
+
+.btn-pause {
+    background: linear-gradient(to right, #0984e3, #74b9ff);
+    color: white;
+}
+
+.btn-jump {
+    background: linear-gradient(to right, #ffd700, #ff9f43);
+    color: #1a1a2e;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.instructions {
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.instructions h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #55efc4;
+}
+
+.instructions ul {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.instructions li {
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 3px solid #55efc4;
+    padding-left: 15px;
+    color: #dfe6e9;
+}
+
+kbd {
+    background: #2d3436;
+    color: #55efc4;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    border: 1px solid #636e72;
+    box-shadow: 0 2px 0 #222;
+}
+
+.tip {
+    font-style: italic;
+    color: #ffd700;
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #ffd700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.game-state {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 46, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.state-content {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(85, 239, 196, 0.1));
+    border-radius: 20px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+}
+
+.state-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+.state-content p {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    color: #dfe6e9;
+}
+
+.mobile-controls {
+    display: none;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+}
+
+/* iOS баннер */
+.ios-banner {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 350px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15),
+                0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 10000;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ios-banner.show {
+    top: 20px;
+    opacity: 1;
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 15px;
+}
+
+.banner-icon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #ffd700, #ff9500);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.banner-text {
+    flex: 1;
+}
+
+.banner-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.banner-subtitle {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.banner-close {
+    font-size: 22px;
+    color: #ffd700;
+    opacity: 0.8;
+    flex-shrink: 0;
+}
+
+.banner-progress {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(to right, #ffd700, #ff9500);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: progressBar 2.5s linear forwards;
+}
+
+@keyframes progressBar {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+footer p {
+    margin-bottom: 15px;
+    color: #ffd700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.coin-icon {
+    font-size: 2rem;
+    animation: coinSpin 3s linear infinite;
+    display: inline-block;
+}
+
+.coin-icon:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.coin-icon:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.modals {
+    display: none;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 46, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    border: 3px solid #ffd700;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+.modal-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #ffd700;
+}
+
+.modal-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    color: #dfe6e9;
+    background: rgba(255, 215, 0, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.particle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Анимация танцующей аниме девушки */
+.anime-girl-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    z-index: 10001;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.anime-girl-container.show {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.anime-content {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 40px;
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    border: 3px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7),
+                inset 0 0 50px rgba(255, 215, 0, 0.1);
+}
+
+.anime-title {
+    margin-bottom: 40px;
+}
+
+.anime-title h2 {
+    font-size: 3rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+    to { text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.6); }
+}
+
+.anime-title p {
+    font-size: 1.5rem;
+    color: #74b9ff;
+}
+
+/* Анимация девушки */
+.anime-girl {
+    position: relative;
+    height: 350px;
+    margin: 30px 0;
+}
+
+.girl-body {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 300px;
+}
+
+/* Голова */
+.girl-head {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 70px;
+    background: #ffccd5;
+    border-radius: 50%;
+    z-index: 10;
+    animation: headBob 1s ease-in-out infinite;
+}
+
+@keyframes headBob {
+    0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+    50% { transform: translateX(-50%) rotate(2deg); }
+}
+
+.girl-face {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 30px;
+}
+
+.girl-eyes {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.eye {
+    width: 12px;
+    height: 18px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    animation: blink 3s infinite;
+}
+
+@keyframes blink {
+    0%, 96%, 100% { height: 18px; }
+    98% { height: 2px; }
+}
+
+.eye::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+}
+
+.girl-mouth {
+    width: 20px;
+    height: 8px;
+    background: #ff6b8b;
+    border-radius: 0 0 10px 10px;
+    margin: 0 auto;
+    animation: smile 2s infinite;
+}
+
+@keyframes smile {
+    0%, 100% { height: 8px; }
+    50% { height: 12px; }
+}
+
+/* Волосы */
+.girl-hair {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 40px;
+    background: #ff69b4;
+    border-radius: 40px 40px 0 0;
+}
+
+.hair-strand {
+    position: absolute;
+    background: #ff69b4;
+    animation: hairSwing 2s ease-in-out infinite;
+}
+
+.strand-1 {
+    width: 10px;
+    height: 30px;
+    left: 10px;
+    top: 25px;
+    border-radius: 5px;
+    animation-delay: 0s;
+}
+
+.strand-2 {
+    width: 8px;
+    height: 25px;
+    left: 35px;
+    top: 25px;
+    border-radius: 4px;
+    animation-delay: 0.2s;
+}
+
+.strand-3 {
+    width: 12px;
+    height: 35px;
+    left: 60px;
+    top: 25px;
+    border-radius: 6px;
+    animation-delay: 0.4s;
+}
+
+@keyframes hairSwing {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* Торс */
+.girl-torso {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+}
+
+.girl-top {
+    width: 100%;
+    height: 100%;
+    background: #ff6b8b;
+    border-radius: 20px;
+    animation: torsoMove 0.8s ease-in-out infinite;
+}
+
+@keyframes torsoMove {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Бедра (тверк анимация) */
+.girl-hips {
+    position: absolute;
+    top: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.girl-hip {
+    width: 35px;
+    height: 40px;
+    background: #ff69b4;
+    border-radius: 15px 15px 5px 5px;
+    animation: twerk 0.3s ease-in-out infinite alternate;
+}
+
+.left-hip {
+    animation-delay: 0s;
+}
+
+.right-hip {
+    animation-delay: 0.15s;
+}
+
+@keyframes twerk {
+    0% { 
+        transform: translateY(0) rotate(0deg); 
+        height: 40px;
+    }
+    100% { 
+        transform: translateY(-20px) rotate(10deg); 
+        height: 50px;
+    }
+}
+
+/* Ноги */
+.girl-legs {
+    position: absolute;
+    top: 170px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.leg {
+    position: relative;
+    width: 20px;
+}
+
+.thigh {
+    width: 100%;
+    height: 50px;
+    background: #ffccd5;
+    border-radius: 10px 10px 0 0;
+    animation: legMove 0.5s ease-in-out infinite alternate;
+}
+
+.calf {
+    width: 100%;
+    height: 60px;
+    background: #ffccd5;
+    border-radius: 0 0 10px 10px;
+    margin-top: -5px;
+    animation: calfMove 0.5s ease-in-out infinite alternate;
+}
+
+.left-leg .thigh { animation-delay: 0s; }
+.left-leg .calf { animation-delay: 0s; }
+.right-leg .thigh { animation-delay: 0.25s; }
+.right-leg .calf { animation-delay: 0.25s; }
+
+@keyframes legMove {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(-10deg); }
+}
+
+@keyframes calfMove {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-5px) rotate(5deg); }
+}
+
+/* Руки */
+.girl-arms {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.arm {
+    position: relative;
+    width: 20px;
+}
+
+.upper-arm {
+    width: 100%;
+    height: 50px;
+    background: #ffccd5;
+    border-radius: 10px;
+    animation: armMove 0.7s ease-in-out infinite alternate;
+}
+
+.forearm {
+    width: 100%;
+    height: 40px;
+    background: #ffccd5;
+    border-radius: 10px;
+    margin-top: -5px;
+    animation: forearmMove 0.7s ease-in-out infinite alternate;
+}
+
+.left-arm .upper-arm { animation-delay: 0s; }
+.left-arm .forearm { animation-delay: 0s; }
+.right-arm .upper-arm { animation-delay: 0.35s; }
+.right-arm .forearm { animation-delay: 0.35s; }
+
+@keyframes armMove {
+    0% { transform: rotate(-30deg); }
+    100% { transform: rotate(30deg); }
+}
+
+@keyframes forearmMove {
+    0% { transform: rotate(20deg); }
+    100% { transform: rotate(-20deg); }
+}
+
+/* Эффекты танца */
+.dance-effects {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.effect {
+    position: absolute;
+    font-size: 24px;
+    animation: floatEffect 3s ease-in-out infinite;
+}
+
+.music-note {
+    color: #74b9ff;
+    font-size: 28px;
+}
+
+.sparkle {
+    color: #ffd700;
+    font-size: 30px;
+}
+
+.heart {
+    color: #ff6b8b;
+    font-size: 26px;
+}
+
+.effect:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.effect:nth-child(2) { top: 80%; left: 80%; animation-delay: 0.5s; }
+.effect:nth-child(3) { top: 40%; left: 90%; animation-delay: 1s; }
+.effect:nth-child(4) { top: 90%; left: 20%; animation-delay: 1.5s; }
+.effect:nth-child(5) { top: 10%; left: 70%; animation-delay: 2s; }
+.effect:nth-child(6) { top: 70%; left: 10%; animation-delay: 2.5s; }
+
+@keyframes floatEffect {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-50px) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Таймер */
+.anime-timer {
+    margin-top: 40px;
+}
+
+.timer-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.timer-progress {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #ffd700, #ff9500);
+    border-radius: 5px;
+    animation: timerCountdown 5s linear forwards;
+    transform-origin: left;
+}
+
+@keyframes timerCountdown {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+}
+
+.timer-text {
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.timer-text span {
+    font-weight: bold;
+    color: #ff6b8b;
+}
+
+.anime-message {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.anime-message p {
+    font-size: 1.3rem;
+    color: #ffd700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.anime-message i {
+    animation: fire 1s ease-in-out infinite alternate;
+}
+
+@keyframes fire {
+    from { color: #ffd700; }
+    to { color: #ff6b35; }
+}
+
+/* Адаптивность */
+@media (max-width: 900px) {
+    .game-container {
+        flex-direction: column;
+    }
+    
+    canvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .state-content h2 {
+        font-size: 2.2rem;
+    }
+    
+    .congrat-content h2 {
+        font-size: 2.5rem;
+    }
+    
+    .anime-content {
+        padding: 25px;
+    }
+    
+    .anime-title h2 {
+        font-size: 2rem;
+    }
+    
+    .anime-girl {
+        height: 250px;
+    }
+    
+    .girl-body {
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        border-radius: 10px;
+    }
+    
+    header {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .game-container {
+        padding: 15px;
+    }
+    
+    .score-value {
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        padding: 15px;
+        font-size: 1rem;
+    }
+    
+    .mobile-controls {
+        display: flex;
+    }
+    
+    .modal-content {
+        padding: 25px;
+    }
+    
+    .modal-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .congrat-content {
+        padding: 20px 30px;
+    }
+    
+    .congrat-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .anime-content {
+        padding: 20px;
+    }
+    
+    .anime-title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .anime-title p {
+        font-size: 1.2rem;
+    }
+    
+    .anime-message p {
+        font-size: 1.1rem;
+    }
+}
